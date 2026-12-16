@@ -1,1 +1,213 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USP-enquête Mantelzorgwoningen</title>
+<meta name="claude:search" content="Korte enquête voor medewerkers van Mantelzorgwoningen: per reden waarom klanten voor het bedrijf kiezen geef je aan hoe belangrijk die is en hoe goed het bedrijf die waarmaakt, je kiest de allerbelangrijkste reden en zet afhaakredenen op volgorde. Vragenlijst met knoppen in petrol en grijs op wit. Ook wel USP-prioritering of medewerkersvragenlijst.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1716);--ink:light-dark(#2b3136,#e8eeec);--mut:light-dark(#5f676d,#a3b0ad);--line:light-dark(#dde3e2,#2a3533);--card:light-dark(#f4f7f7,#17211f);--tea:light-dark(#00968f,#2cc2b9);--teaD:light-dark(#00716c,#7fe0d8);--on:light-dark(#ffffff,#06201e);--acc:#f2a900;--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--tea);color:var(--on);padding:38px 0 30px}
+.hd h1{font-size:clamp(30px,5.4vw,46px);font-weight:800;letter-spacing:-.01em;max-width:18ch}
+.hd p{margin:12px 0 0;font-size:17px;max-width:62ch;opacity:.95}
+.dl{display:inline-block;margin-top:16px;background:var(--on);color:var(--teaD);font-weight:700;padding:6px 12px;border-radius:999px;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:12px;height:48px;font-size:14px;color:var(--mut)}
+.trk{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.trk i{display:block;height:100%;width:0;background:var(--tea);transition:width .25s}
+</style>
+<header class="hd"><div class="w">
+<h1>Waarom kiezen klanten voor Mantelzorgwoningen?</h1>
+<p>Dank voor jullie inbreng tijdens de USP-sessie. Help nu bepalen wat het zwaarst weegt. Invullen kost ongeveer 5 minuten.</p>
+<span class="dl">Graag invullen vóór donderdag 17 december, 16:00 uur</span>
+<p style="font-size:15px">Je vult alles op deze pagina in en verstuurt het met de knop onderaan.</p>
+</div></header>
+<div class="bar" aria-hidden="true"><div class="w"><div class="trk"><i id="prog"></i></div><span id="progt">0 van 32</span></div></div>
+
+<style>
+main{padding:26px 0 60px}
+section{margin:0 0 38px}
+section>h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.hint{color:var(--mut);margin:0 0 16px;max-width:65ch}
+.lab{display:block;font-weight:600;margin-bottom:6px}
+.txt{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.txt:focus{border-color:var(--tea);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--tea) 25%,transparent)}
+textarea.txt{min-height:110px;resize:vertical}
+.err{color:var(--err);font-size:14px;margin-top:6px}
+.miss{box-shadow:0 0 0 2px var(--err)!important}
+</style>
+<main class="w">
+<form id="f" novalidate>
+
+<section>
+<h2>Wie ben je?</h2>
+<label class="lab" for="naam">Je naam</label>
+<input class="txt" id="naam" autocomplete="name" placeholder="Voor- en achternaam">
+</section>
+
+<style>
+.q{background:var(--card);border-radius:14px;padding:16px 16px 14px;margin:0 0 12px;scroll-margin-top:64px}
+.q h3{font-size:18px;font-weight:700;display:flex;gap:10px}
+.q h3 b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tea);color:var(--on);display:grid;place-items:center;font-size:14px}
+.row{margin-top:12px}
+.row>span{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:14.5px;cursor:pointer;user-select:none}
+.seg input:checked+span{background:var(--tea);border-color:var(--tea);color:var(--on);font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.seg .wn span{border-style:dashed;color:var(--mut)}
+</style>
+<section>
+<h2>Per USP: hoe belangrijk en hoe goed?</h2>
+<p class="hint">Denk vanuit de klant: de mantelzorger én de bewoner. Geef per reden aan hoe belangrijk die is om voor ons te kiezen en hoe goed wij dat nu waarmaken.</p>
+<div id="usps"></div>
+</section>
+
+<style>
+.list{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opt input{width:20px;height:20px;accent-color:var(--tea);flex:none}
+.opt:has(input:checked){border-color:var(--tea);background:color-mix(in srgb,var(--tea) 10%,var(--bg))}
+</style>
+<section id="s-top">
+<h2>Wat is de allerbelangrijkste reden?</h2>
+<p class="hint">Kies er één: de reden die volgens jou het vaakst de doorslag geeft.</p>
+<div class="list" id="top"></div>
+</section>
+
+<style>
+.rk{display:grid;gap:8px;counter-reset:r}
+.rk li{list-style:none;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.rk li::before{counter-increment:r;content:counter(r);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.rk li:first-child::before{background:var(--err);color:#fff}
+.rk li span{flex:1}
+.mv{width:44px;height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer;font-size:18px;line-height:1}
+.mv:disabled{opacity:.3;cursor:default}
+.rk{padding:0;margin:0}
+</style>
+<section>
+<h2>Waarom kiezen klanten iets anders?</h2>
+<p class="hint">Zet de redenen op volgorde met de pijltjes. Bovenaan = kost ons de meeste klanten.</p>
+<ol class="rk" id="rk"></ol>
+</section>
+
+<section>
+<h2>Missen we iets?</h2>
+<label class="lab" for="toel">Een reden die er niet tussen staat, of een toelichting (optioneel)</label>
+<textarea class="txt" id="toel"></textarea>
+</section>
+
+<style>
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.btn{min-height:50px;padding:0 26px;border:0;border-radius:12px;background:var(--tea);color:var(--on);font-weight:700;font-size:17px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn2{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--tea);border-radius:10px;background:var(--bg);color:var(--teaD);font-weight:600;text-decoration:none;cursor:pointer}
+#st{font-weight:600}
+.box{margin-top:18px;padding:18px;border-radius:14px;border:2px solid var(--tea);background:color-mix(in srgb,var(--tea) 8%,var(--bg))}
+.box h3{font-size:20px;margin-bottom:8px}
+.box p{margin:0 0 12px}
+.box .send{gap:10px}
+.box textarea{margin-top:12px;font-size:13px;min-height:160px}
+</style>
+<section>
+<div class="send"><button class="btn" id="go" type="submit">Verstuur de antwoorden &gt;</button><span id="st" role="status"></span></div>
+<div class="box" id="ok" hidden><h3>Dank je wel!</h3><p id="okt">Je antwoorden zijn verstuurd. Je kunt deze pagina sluiten.</p></div>
+<div class="box" id="mail" hidden>
+<h3>Versturen lukte niet: stuur je antwoorden per mail</h3>
+<p>Klik op <b>Mail openen</b> en druk in je mailprogramma op Verzenden. De mail gaat naar <b>jeroen.bongers@bergjes.nl</b>. Opent er geen mail? Kopieer dan de tekst en plak die in een nieuwe mail aan dat adres, met onderwerp “USP-enquête MZ”.</p>
+<div class="send"><a class="btn2" id="mlink" href="#">Mail openen</a><button class="btn2" type="button" id="cp">Tekst kopiëren</button><span id="cpst" role="status"></span></div>
+<textarea class="txt" id="mtxt" readonly aria-label="Je antwoorden als tekst"></textarea>
+</div>
+</section>
+
+</form>
+</main>
+
+<script>
+{
+const USP=[
+"Een groot inspiratiepark met ingerichte showmodellen – zelf zien, voelen en ervaren",
+"Volledig ontzorgd van A tot Z, met één aanspreekpunt",
+"Alles in eigen huis – van bouw tot service",
+"Gastvrij en persoonlijk contact, met goede uitleg",
+"Gebouwd in onze eigen fabriek in Nederland (door eigen mensen)",
+"Standaard of volledig maatwerk",
+"Mooie, ruime, goed ingerichte woningen",
+"Een eigen kleuren- en materialenruimte met veel keuzes",
+"Een bedrijf met jarenlange ervaring",
+"Gratis perceelcheck: vooraf weten of het mag en past",
+"Dichtbij, in Limburg",
+"Lange garantie",
+"Eigen servicedienst voor nazorg",
+"Eigen architecten en designers die ondersteunen",
+"Verplaatsbaar: de woning kan later mee of een nieuwe bestemming krijgen"];
+const BEL=["Onbelangrijk","Beetje belangrijk","Belangrijk","Heel belangrijk","Doorslaggevend"];
+const WAAR=["Slecht","Matig","Redelijk","Goed","Uitstekend"];
+const AF=["Prijs of financiering","Levertijd","Vergunning of perceel","Afstand","Uitstraling of bouwwijze","Concurrent of andere oplossing (verbouwing, verpleeghuis)"];
+const SH=["Inspiratiepark","Ontzorging A-Z","Alles in eigen huis","Gastvrij en persoonlijk","Eigen fabriek NL","Standaard of maatwerk","Mooie ruime woningen","Kleuren- en materialenruimte","Jarenlange ervaring","Gratis perceelcheck","Dichtbij (Limburg)","Lange garantie","Eigen servicedienst","Eigen architecten/designers","Verplaatsbaar"];
+const ASH=["Prijs/financiering","Levertijd","Vergunning/perceel","Afstand","Uitstraling/bouwwijze","Concurrent/andere oplossing"];
+const MAIL="jeroen.bongers@bergjes.nl",KEY="usp-mz-v2";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const seg=(n,arr,extra)=>`<div class="seg" role="radiogroup">${arr.map((t,j)=>`<label><input type="radio" name="${n}" value="${j+1}"><span>${t}</span></label>`).join("")}${extra?`<label class="wn"><input type="radio" name="${n}" value="0"><span>${extra}</span></label>`:""}</div>`;
+$("usps").innerHTML=USP.map((u,i)=>`<div class="q" id="q${i}"><h3><b>${i+1}</b><span>${esc(u)}</span></h3>
+<div class="row"><span>Hoe belangrijk voor de klant?</span>${seg("b"+i,BEL)}</div>
+<div class="row"><span>Hoe goed maken wij dit nu waar?</span>${seg("w"+i,WAAR,"Weet ik niet")}</div></div>`).join("");
+$("top").innerHTML=USP.map((u,i)=>`<label class="opt"><input type="radio" name="top" value="${i+1}"><span>${esc(u)}</span></label>`).join("");
+let order=AF.map((_,i)=>i);
+function drawRk(){$("rk").innerHTML=order.map((a,p)=>`<li><span>${esc(AF[a])}</span><button type="button" class="mv" data-m="${p}" data-d="-1" aria-label="Omhoog" ${p?"":"disabled"}>↑</button><button type="button" class="mv" data-m="${p}" data-d="1" aria-label="Omlaag" ${p<order.length-1?"":"disabled"}>↓</button></li>`).join("");}
+drawRk();
+$("rk").addEventListener("click",e=>{const b=e.target.closest(".mv");if(!b)return;const p=+b.dataset.m,q=p+ +b.dataset.d;[order[p],order[q]]=[order[q],order[p]];drawRk();const nb=$("rk").querySelector(`.mv[data-m="${q}"][data-d="${b.dataset.d}"]`)||$("rk").querySelector(`.mv[data-m="${q}"]`);if(nb&&!nb.disabled)nb.focus();save();});
+
+const val=n=>{const r=document.querySelector(`input[name="${n}"]:checked`);return r?+r.value:null;};
+const setv=(n,v)=>{const r=document.querySelector(`input[name="${n}"][value="${v}"]`);if(r)r.checked=true;};
+function collect(){return{naam:$("naam").value.trim(),belang:USP.map((_,i)=>val("b"+i)),waar:USP.map((_,i)=>val("w"+i)),top:val("top"),afhaak:order.slice(),toelichting:$("toel").value.trim(),versie:2};}
+function apply(d){if(!d)return;if(d.naam)$("naam").value=d.naam;(d.belang||[]).forEach((v,i)=>v!=null&&setv("b"+i,v));(d.waar||[]).forEach((v,i)=>v!=null&&setv("w"+i,v));if(d.top)setv("top",d.top);if(Array.isArray(d.afhaak)&&d.afhaak.length===AF.length&&AF.every((_,i)=>d.afhaak.includes(i))){order=d.afhaak.slice();drawRk();}if(d.toelichting)$("toel").value=d.toelichting;prog();}
+function prog(){const d=collect();const n=(d.naam?1:0)+d.belang.filter(v=>v!=null).length+d.waar.filter(v=>v!=null).length+(d.top?1:0);const t=2+USP.length*2;$("prog").style.width=Math.round(n/t*100)+"%";$("progt").textContent=n+" van "+t;}
+function save(){prog();try{localStorage.setItem(KEY,JSON.stringify(collect()));}catch(e){}}
+try{apply(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(e){}
+$("f").addEventListener("input",save);$("f").addEventListener("change",save);
+
+function nowStr(){const d=new Date(),p=x=>String(x).padStart(2,"0");return `${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function asText(d){const L=["USP-enquête Mantelzorgwoningen","Naam: "+d.naam,"Ingevuld: "+d.ingevuld,"","Per reden: belang | waarmaken"];
+SH.forEach((u,i)=>L.push(`${i+1}. ${u}: ${BEL[d.belang[i]-1]} | ${d.waar[i]?WAAR[d.waar[i]-1]:"Weet ik niet"}`));
+L.push("","Allerbelangrijkste: "+d.top+". "+SH[d.top-1],"","Afhaakredenen (1 = kost de meeste klanten):");d.afhaak.forEach((a,p)=>L.push(`${p+1}. ${ASH[a]}`));
+L.push("","Toelichting: "+(d.toelichting||"-"),"","CODE v2;B="+d.belang.join(",")+";W="+d.waar.join(",")+";T="+d.top+";R="+d.afhaak.map(a=>a+1).join(","));return L.join("\n");}
+
+function check(d){document.querySelectorAll(".miss").forEach(x=>x.classList.remove("miss"));let first=null;const mark=el=>{el.classList.add("miss");first=first||el;};
+if(!d.naam)mark($("naam"));USP.forEach((_,i)=>{if(d.belang[i]==null||d.waar[i]==null)mark($("q"+i));});if(!d.top)mark($("s-top"));
+if(first){first.scrollIntoView({behavior:"smooth",block:"center"});$("st").textContent="Nog niet alles is ingevuld (rood omrand).";return false;}return true;}
+
+const W3F_KEY="9c1722be-0a54-4af3-abb0-26d8ecac9cd3";// access key van web3forms.com
+async function verstuur(d){if(!W3F_KEY)throw new Error("geen sleutel");const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),20000);
+ try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:"USP-enquête MZ – "+d.naam,from_name:"USP-enquête MZ",name:d.naam,message:d.tekst}),signal:ctl.signal});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||"mislukt");}finally{clearTimeout(t);}}
+$("f").addEventListener("submit",async e=>{e.preventDefault();const d=collect();if(!check(d))return;d.ingevuld=nowStr();d.tekst=asText(d);
+ $("go").disabled=true;$("st").textContent="Bezig met versturen…";$("ok").hidden=true;$("mail").hidden=true;
+ let sent=false;try{await verstuur(d);sent=true;}catch(err){sent=false;}
+ $("go").disabled=false;$("st").textContent="";
+ if(sent){$("ok").hidden=false;$("go").hidden=true;try{localStorage.removeItem(KEY);}catch(x){}$("ok").scrollIntoView({behavior:"smooth",block:"center"});}
+ else{$("mtxt").value=d.tekst;$("mlink").href="mailto:"+MAIL+"?subject="+encodeURIComponent("USP-enquête MZ – "+d.naam)+"&body="+encodeURIComponent(d.tekst);$("mail").hidden=false;$("mail").scrollIntoView({behavior:"smooth",block:"center"});}
+});
+$("cp").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("mtxt").value);$("cpst").textContent="Gekopieerd.";}catch(e){$("mtxt").select();$("cpst").textContent="Selecteer de tekst en kopieer met Ctrl+C.";}});
+prog();
+}
+</script>
+</body>
+</html>
 
