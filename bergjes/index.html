@@ -83,28 +83,32 @@ textarea.txt{min-height:110px;resize:vertical}
 .list{display:grid;gap:8px}
 .opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
 .opt input{width:20px;height:20px;accent-color:var(--tea);flex:none}
+.opt:has(input:disabled){opacity:.45;cursor:default}
 .opt:has(input:checked){border-color:var(--tea);background:color-mix(in srgb,var(--tea) 10%,var(--bg))}
 </style>
 <section id="s-top">
-<h2>Wat is de allerbelangrijkste reden?</h2>
-<p class="hint">Kies er één: de reden die volgens jou het vaakst de doorslag geeft.</p>
+<h2>Wat zijn de 3 belangrijkste redenen?</h2>
+<p class="hint">Kies er precies drie: de redenen die volgens jou het vaakst de doorslag geven. <b id="topn">0 van 3 gekozen</b></p>
 <div class="list" id="top"></div>
 </section>
 
 <style>
 .rk{display:grid;gap:8px;counter-reset:r}
 .rk li{list-style:none;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
-.rk li::before{counter-increment:r;content:counter(r);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
-.rk li:first-child::before{background:var(--err);color:#fff}
+.rk li::before{counter-increment:r;content:counter(r);flex:none;width:28px;height:28px;border-radius:50%;background:var(--c,var(--ink));color:var(--ct,#fff);display:grid;place-items:center;font-weight:700;font-size:14px}
+
 .rk li span{flex:1}
 .mv{width:44px;height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer;font-size:18px;line-height:1}
 .mv:disabled{opacity:.3;cursor:default}
 .rk{padding:0;margin:0}
+.rkl{font-size:14px;font-weight:600;color:var(--mut);margin:8px 0}
 </style>
 <section>
-<h2>Waarom kiezen klanten iets anders?</h2>
-<p class="hint">Zet de redenen op volgorde met de pijltjes. Bovenaan = kost ons de meeste klanten.</p>
+<h2>Waarom kiest een klant uiteindelijk níet voor ons?</h2>
+<p class="hint">Hieronder staan redenen waarom klanten afhaken. Zet ze op volgorde met de pijltjes ↑ ↓: <b>bovenaan</b> de reden waardoor we de meeste klanten verliezen, <b>onderaan</b> de reden die het minst voorkomt.</p>
+<div class="rkl">▲ Hierdoor verliezen we de meeste klanten</div>
 <ol class="rk" id="rk"></ol>
+<div class="rkl">▼ Hierdoor verliezen we de minste klanten</div>
 </section>
 
 <section>
@@ -158,24 +162,29 @@ const WAAR=["Slecht","Matig","Redelijk","Goed","Uitstekend"];
 const AF=["Prijs of bijkomende kosten (elders een lagere totaalprijs)","Transportkosten","Geen (zekere) standplaats","Standplaatskosten te hoog","Financiering","Persoonlijke omstandigheden of familie","Concurrent of andere oplossing (verplicht model van de camping, zelf bouwen)","Voldoet niet aan Duitse eisen (GEG)"];
 const SH=["Groot aanbod, showterreinen","Gastvrij, geen druk","Eigen transport en service","Compleet pakket","Serie of eigen bouw","Inruil","Bekende naam","Vaste leverancier campings","Familiebedrijf 60 jaar","Flexibel bij extra wensen","Duitstalig, plaatsing DE"];
 const ASH=["Prijs/bijkomende kosten","Transportkosten","Standplaats","Standplaatskosten","Financiering","Omstandigheden/familie","Concurrent/andere oplossing","Duitse eisen (GEG)"];
-const MAIL="jeroen.bongers@bergjes.nl",KEY="usp-bergjes-v1";
+const MAIL="jeroen.bongers@bergjes.nl",KEY="usp-bergjes-v2";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const seg=(n,arr,extra)=>`<div class="seg" role="radiogroup">${arr.map((t,j)=>`<label><input type="radio" name="${n}" value="${j+1}"><span>${t}</span></label>`).join("")}${extra?`<label class="wn"><input type="radio" name="${n}" value="0"><span>${extra}</span></label>`:""}</div>`;
 $("usps").innerHTML=USP.map((u,i)=>`<div class="q" id="q${i}"><h3><b>${i+1}</b><span>${esc(u)}</span></h3>
 <div class="row"><span>Hoe belangrijk voor de klant?</span>${seg("b"+i,BEL)}</div>
 <div class="row"><span>Hoe goed maken wij dit nu waar?</span>${seg("w"+i,WAAR,"Weet ik niet")}</div></div>`).join("");
-$("top").innerHTML=USP.map((u,i)=>`<label class="opt"><input type="radio" name="top" value="${i+1}"><span>${esc(u)}</span></label>`).join("");
+$("top").innerHTML=USP.map((u,i)=>`<label class="opt"><input type="checkbox" name="top" value="${i+1}"><span>${esc(u)}</span></label>`).join("");
+const tops=()=>[...document.querySelectorAll('input[name="top"]:checked')].map(x=>+x.value);
+function topUI(){const n=tops().length;document.querySelectorAll('input[name="top"]').forEach(x=>{x.disabled=!x.checked&&n>=3;});$("topn").textContent=n+" van 3 gekozen";}
+$("top").addEventListener("change",topUI);
 let order=AF.map((_,i)=>i);
-function drawRk(){$("rk").innerHTML=order.map((a,p)=>`<li><span>${esc(AF[a])}</span><button type="button" class="mv" data-m="${p}" data-d="-1" aria-label="Omhoog" ${p?"":"disabled"}>↑</button><button type="button" class="mv" data-m="${p}" data-d="1" aria-label="Omlaag" ${p<order.length-1?"":"disabled"}>↓</button></li>`).join("");}
+const RC=[[217,83,79],[240,163,94],[205,209,213]];
+function rc(p,n){const t=n>1?p/(n-1):0,k=t<.4?0:1,u=t<.4?t/.4:(t-.4)/.6,a=RC[k],b=RC[k+1],c=a.map((v,i)=>Math.round(v+(b[i]-v)*u)),l=(.299*c[0]+.587*c[1]+.114*c[2])/255;return `--c:rgb(${c.join(",")});--ct:${l>.62?"#2b3136":"#fff"}`;}
+function drawRk(){$("rk").innerHTML=order.map((a,p)=>`<li style="${rc(p,order.length)}"><span>${esc(AF[a])}</span><button type="button" class="mv" data-m="${p}" data-d="-1" aria-label="Omhoog" ${p?"":"disabled"}>↑</button><button type="button" class="mv" data-m="${p}" data-d="1" aria-label="Omlaag" ${p<order.length-1?"":"disabled"}>↓</button></li>`).join("");}
 drawRk();
 $("rk").addEventListener("click",e=>{const b=e.target.closest(".mv");if(!b)return;const p=+b.dataset.m,q=p+ +b.dataset.d;[order[p],order[q]]=[order[q],order[p]];drawRk();const nb=$("rk").querySelector(`.mv[data-m="${q}"][data-d="${b.dataset.d}"]`)||$("rk").querySelector(`.mv[data-m="${q}"]`);if(nb&&!nb.disabled)nb.focus();save();});
 
 const val=n=>{const r=document.querySelector(`input[name="${n}"]:checked`);return r?+r.value:null;};
 const setv=(n,v)=>{const r=document.querySelector(`input[name="${n}"][value="${v}"]`);if(r)r.checked=true;};
-function collect(){return{naam:$("naam").value.trim(),belang:USP.map((_,i)=>val("b"+i)),waar:USP.map((_,i)=>val("w"+i)),top:val("top"),afhaak:order.slice(),toelichting:$("toel").value.trim(),versie:"B1"};}
-function apply(d){if(!d)return;if(d.naam)$("naam").value=d.naam;(d.belang||[]).forEach((v,i)=>v!=null&&setv("b"+i,v));(d.waar||[]).forEach((v,i)=>v!=null&&setv("w"+i,v));if(d.top)setv("top",d.top);if(Array.isArray(d.afhaak)&&d.afhaak.length===AF.length&&AF.every((_,i)=>d.afhaak.includes(i))){order=d.afhaak.slice();drawRk();}if(d.toelichting)$("toel").value=d.toelichting;prog();}
-function prog(){const d=collect();const n=(d.naam?1:0)+d.belang.filter(v=>v!=null).length+d.waar.filter(v=>v!=null).length+(d.top?1:0);const t=2+USP.length*2;$("prog").style.width=Math.round(n/t*100)+"%";$("progt").textContent=n+" van "+t;}
+function collect(){return{naam:$("naam").value.trim(),belang:USP.map((_,i)=>val("b"+i)),waar:USP.map((_,i)=>val("w"+i)),top:tops(),afhaak:order.slice(),toelichting:$("toel").value.trim(),versie:"B2"};}
+function apply(d){if(!d)return;if(d.naam)$("naam").value=d.naam;(d.belang||[]).forEach((v,i)=>v!=null&&setv("b"+i,v));(d.waar||[]).forEach((v,i)=>v!=null&&setv("w"+i,v));(Array.isArray(d.top)?d.top:[]).slice(0,3).forEach(v=>setv("top",v));topUI();if(Array.isArray(d.afhaak)&&d.afhaak.length===AF.length&&AF.every((_,i)=>d.afhaak.includes(i))){order=d.afhaak.slice();drawRk();}if(d.toelichting)$("toel").value=d.toelichting;prog();}
+function prog(){const d=collect();const n=(d.naam?1:0)+d.belang.filter(v=>v!=null).length+d.waar.filter(v=>v!=null).length+(d.top.length===3?1:0);const t=2+USP.length*2;$("prog").style.width=Math.round(n/t*100)+"%";$("progt").textContent=n+" van "+t;}
 function save(){prog();try{localStorage.setItem(KEY,JSON.stringify(collect()));}catch(e){}}
 try{apply(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(e){}
 $("f").addEventListener("input",save);$("f").addEventListener("change",save);
@@ -183,11 +192,11 @@ $("f").addEventListener("input",save);$("f").addEventListener("change",save);
 function nowStr(){const d=new Date(),p=x=>String(x).padStart(2,"0");return `${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
 function asText(d){const L=["USP-enquête De Bergjes","Naam: "+d.naam,"Ingevuld: "+d.ingevuld,"","Per reden: belang | waarmaken"];
 SH.forEach((u,i)=>L.push(`${i+1}. ${u}: ${BEL[d.belang[i]-1]} | ${d.waar[i]?WAAR[d.waar[i]-1]:"Weet ik niet"}`));
-L.push("","Allerbelangrijkste: "+d.top+". "+SH[d.top-1],"","Afhaakredenen (1 = kost de meeste klanten):");d.afhaak.forEach((a,p)=>L.push(`${p+1}. ${ASH[a]}`));
-L.push("","Toelichting: "+(d.toelichting||"-"),"","CODE B1;B="+d.belang.join(",")+";W="+d.waar.join(",")+";T="+d.top+";R="+d.afhaak.map(a=>a+1).join(","));return L.join("\n");}
+L.push("","Top 3: "+d.top.map(t=>t+". "+SH[t-1]).join(" · "),"","Afhaakredenen (1 = kost de meeste klanten):");d.afhaak.forEach((a,p)=>L.push(`${p+1}. ${ASH[a]}`));
+L.push("","Toelichting: "+(d.toelichting||"-"),"","CODE B2;B="+d.belang.join(",")+";W="+d.waar.join(",")+";T="+d.top.join(",")+";R="+d.afhaak.map(a=>a+1).join(","));return L.join("\n");}
 
 function check(d){document.querySelectorAll(".miss").forEach(x=>x.classList.remove("miss"));let first=null;const mark=el=>{el.classList.add("miss");first=first||el;};
-if(!d.naam)mark($("naam"));USP.forEach((_,i)=>{if(d.belang[i]==null||d.waar[i]==null)mark($("q"+i));});if(!d.top)mark($("s-top"));
+if(!d.naam)mark($("naam"));USP.forEach((_,i)=>{if(d.belang[i]==null||d.waar[i]==null)mark($("q"+i));});if(d.top.length!==3)mark($("s-top"));
 if(first){first.scrollIntoView({behavior:"smooth",block:"center"});$("st").textContent="Nog niet alles is ingevuld (rood omrand).";return false;}return true;}
 
 const W3F_KEY="9c1722be-0a54-4af3-abb0-26d8ecac9cd3";// access key van web3forms.com
